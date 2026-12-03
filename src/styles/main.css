@@ -1390,6 +1390,130 @@ button {
   box-shadow: 3px 3px 0 var(--branch, var(--ink));
   cursor: pointer;
 }
+
+/* ───────────────────── mobile touch navigation bar ───────────────────── */
+
+.touch-bar {
+  display: none;
+  grid-row: 2;
+  align-self: end;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+  pointer-events: none;
+}
+.touch-steps {
+  display: inline-flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+.touch-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 68px;
+  height: 44px;
+  padding: 0 13px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+}
+.touch-step--next {
+  background: var(--ink);
+  color: var(--paper);
+}
+.touch-step.is-held,
+.touch-step:active:not(:disabled) {
+  transform: translate(1px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+  background: var(--territorio);
+  color: #fff;
+}
+.touch-step:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.joystick {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(251, 247, 236, 0.94);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.joystick.is-active {
+  cursor: grabbing;
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--territorio);
+}
+.joystick.is-free {
+  border-color: var(--territorio);
+}
+.joystick__tick {
+  position: absolute;
+  font-size: 8px;
+  line-height: 1;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.joystick__tick--n {
+  top: 5px;
+}
+.joystick__tick--s {
+  bottom: 5px;
+}
+.joystick__tick--w {
+  left: 5px;
+}
+.joystick__tick--e {
+  right: 5px;
+}
+.joystick__knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  box-shadow: 0 2px 6px rgba(27, 30, 29, 0.35);
+  position: relative;
+  pointer-events: none;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.joystick.is-active .joystick__knob {
+  transition: none;
+  background: var(--territorio);
+}
+.joystick__knob::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--territorio);
+}
+.joystick.is-active .joystick__knob::after {
+  background: var(--paper);
+}
 .nowcard[hidden] {
   display: none !important;
 }
@@ -2026,6 +2150,12 @@ html.panel-expanded .panel__sheet {
   }
 }
 
+@media (pointer: coarse) {
+  .touch-bar {
+    display: flex;
+  }
+}
+
 @media (max-width: 900px) {
   .journey-cta__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -2104,8 +2234,11 @@ html.panel-expanded .panel__sheet {
   .nowcard {
     display: flex;
   }
+  .touch-bar {
+    display: flex;
+  }
   .hud__bottom {
-    grid-template-columns: minmax(0, 1fr) 118px;
+    grid-template-columns: minmax(0, 1fr) 114px;
     grid-template-areas:
       'profile map'
       'pos map';
@@ -2113,7 +2246,7 @@ html.panel-expanded .panel__sheet {
   }
   .profile {
     grid-area: profile;
-    height: 84px;
+    height: 66px;
   }
   .pos {
     grid-area: pos;

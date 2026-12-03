@@ -255,6 +255,19 @@ export class JourneyCamera {
     this.pivot.y = heightAt(this.pivot.x, this.pivot.z);
   }
 
+  /** Moves the free-camera pivot smoothly from a normalized virtual joystick [-1, 1]. */
+  panByAxis(nx: number, ny: number, dt: number): void {
+    if (this.mode !== 'free') return;
+    const speed = Math.max(24, this.radius * 0.72) * Math.min(dt, 0.1);
+    const rx = Math.cos(this.yaw);
+    const rz = -Math.sin(this.yaw);
+    const fx = -Math.sin(this.yaw);
+    const fz = -Math.cos(this.yaw);
+    this.pivot.x = Math.min(WORLD_LIMIT, Math.max(-WORLD_LIMIT, this.pivot.x + (rx * nx - fx * ny) * speed));
+    this.pivot.z = Math.min(WORLD_LIMIT, Math.max(-WORLD_LIMIT, this.pivot.z + (rz * nx - fz * ny) * speed));
+    this.pivot.y = heightAt(this.pivot.x, this.pivot.z);
+  }
+
   dispose(): void {
     this.disposers.forEach((d) => d());
     this.disposers = [];

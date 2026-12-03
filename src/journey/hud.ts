@@ -14,6 +14,10 @@ export interface HudCallbacks {
   onFilter(filter: RouteFilter): void;
   /** Scrub to an arc length on the active route. `immediate` is true while dragging. */
   onScrubS(s: number, immediate: boolean): void;
+  /** Step one stop backward (-1) or forward (+1) on the active route. */
+  onStep(delta: -1 | 1): void;
+  /** Continuous normalized touch joystick vector in [-1, 1] (0,0 when released). */
+  onJoystick(nx: number, ny: number): void;
   onCompass(): void;
   onExplore(): void;
   onBack(): void;
@@ -80,6 +84,10 @@ export class Hud {
   private readonly nowTitle: HTMLElement;
   private readonly nowBranch: HTMLElement;
   private readonly nowIndex: HTMLElement;
+  private readonly prevStepBtn: HTMLButtonElement;
+  private readonly nextStepBtn: HTMLButtonElement;
+  private readonly joyPad: HTMLElement;
+  private readonly joyKnob: HTMLElement;
 
   private profileW = 600;
   private mapBg: HTMLCanvasElement | null = null;
@@ -168,7 +176,45 @@ export class Hud {
       if (this.currentStopId) cb.onOpenStop(this.currentStopId);
     });
 
-    root.append(top, this.backBtn, this.nowcard, bottom);
+    // ── Mobile / touch controls: prev/next step arrows + circular virtual joystick
+    const touchBar = h('div', { class: 'touch-bar', 'aria-label': 'Controles táctiles de recorrido' });
+    const stepsWrap = h('div', { class: 'touch-steps', role: 'group', 'aria-label': 'Avanzar o retroceder parada' });
+    this.prevStepBtn = h(
+      'button',
+      { class: 'touch-step', type: 'button', 'aria-label': 'Parada anterior (mantener para retroceder)' },
+      '<span aria-hidden="true">◀</span><span class="touch-step__txt">Ant.</span>',
+    );
+    this.nextStepBtn = h(
+      'button',
+      { class: 'touch-step touch-step--next', type: 'button', 'aria-label': 'Siguiente parada (mantener para avanzar)' },
+      '<span class="touch-step__txt">Sig.</span><span aria-hidden="true">▶</span>',
+    );
+    stepsWrap.append(this.prevStepBtn, this.nextStepBtn);
+    this.bindStepButton(this.prevStepBtn, -1);
+    this.bindStepButton(this.nextStepBtn, 1);
+
+    this.joyPad = h(
+      'div',
+      {
+        class: 'joystick',
+        role: 'slider',
+        tabindex: '0',
+        'aria-label': 'Joystick circular para recorrer el mapa',
+        'aria-valuemin': '-100',
+        'aria-valuemax': '100',
+        'aria-valuenow': '0',
+      },
+      '<span class="joystick__tick joystick__tick--n" aria-hidden="true">▲</span>' +
+        '<span class="joystick__tick joystick__tick--s" aria-hidden="true">▼</span>' +
+        '<span class="joystick__tick joystick__tick--w" aria-hidden="true">◀</span>' +
+        '<span class="joystick__tick joystick__tick--e" aria-hidden="true">▶</span>' +
+        '<span class="joystick__knob" aria-hidden="true"></span>',
+    );
+    this.joyKnob = this.joyPad.querySelector('.joystick__knob') as HTMLElement;
+    this.bindJoystick();
+    touchBar.append(stepsWrap, this.joyPad);
+
+    root.append(top, this.backBtn, touchBar, this.nowcard, bottom);
 
     this.resizeObserver = new ResizeObserver(() => {
       this.layoutProfile();
@@ -244,11 +290,129 @@ export class Hud {
     (this.cursor.querySelector('circle') as SVGCircleElement).setAttribute('cy', y.toFixed(1));
     this.profile.setAttribute('aria-valuenow', String(Math.round((state.s / route.length) * 100)));
 
+    // Update touch prev/next disabled hints at route ends.
+    this.prevStepBtn.disabled = state.s <= 1 && !state.explore;
+    this.nextStepBtn.disabled = state.s >= route.length - 1 && !state.explore;
+    this.joyPad.classList.toggle('is-free', state.explore);
+
     this.drawMinimap();
   }
 
   dispose(): void {
+    this.cb.onJoystick(0, 0);
     this.resizeObserver.disconnect();
+  }
+
+  /* ─────────────────────────────── touch controls ──────────────────────── */
+
+  private bindStepButton(btn: HTMLButtonElement, delta: -1 | 1): void {
+    let holdTimer = 0;
+    let holding = false;
+    let activePointer = -1;
+
+    const release = (triggerTap: boolean): void => {
+      window.clearTimeout(holdTimer);
+      holdTimer = 0;
+      if (holding) {
+        holding = false;
+        this.cb.onJoystick(0, 0);
+      } else if (triggerTap && !btn.disabled) {
+        this.cb.onStep(delta);
+      }
+      activePointer = -1;
+      btn.classList.remove('is-held');
+    };
+
+    btn.addEventListener('pointerdown', (e) => {
+      if (btn.disabled) return;
+      e.preventDefault();
+      activePointer = e.pointerId;
+      try {
+        btn.setPointerCapture(e.pointerId);
+      } catch {
+        // Synthetic or non-capturable pointer
+      }
+      btn.classList.add('is-held');
+      holdTimer = window.setTimeout(() => {
+        holding = true;
+        // Up/forward is -Y, down/back is +Y.
+        this.cb.onJoystick(0, delta > 0 ? -0.95 : 0.95);
+      }, 220);
+    });
+    btn.addEventListener('pointerup', (e) => {
+      if (e.pointerId !== activePointer) return;
+      release(true);
+    });
+    btn.addEventListener('pointercancel', (e) => {
+      if (e.pointerId !== activePointer) return;
+      release(false);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.cb.onStep(delta);
+      }
+    });
+  }
+
+  private bindJoystick(): void {
+    const pad = this.joyPad;
+    const knob = this.joyKnob;
+    let activeId = -1;
+    let cx = 0;
+    let cy = 0;
+    let maxR = 22;
+
+    const setStick = (nx: number, ny: number): void => {
+      knob.style.transform = `translate3d(${(nx * maxR).toFixed(1)}px, ${(ny * maxR).toFixed(1)}px, 0)`;
+      pad.setAttribute('aria-valuenow', String(Math.round(-ny * 100)));
+      this.cb.onJoystick(nx, ny);
+    };
+
+    const move = (e: PointerEvent): void => {
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const clamped = Math.min(maxR, dist);
+      const scale = dist > 1e-4 ? clamped / dist : 0;
+      const nx = (dx * scale) / maxR;
+      const ny = (dy * scale) / maxR;
+      setStick(nx, ny);
+    };
+
+    const reset = (): void => {
+      activeId = -1;
+      pad.classList.remove('is-active');
+      setStick(0, 0);
+    };
+
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      const rect = pad.getBoundingClientRect();
+      cx = rect.left + rect.width / 2;
+      cy = rect.top + rect.height / 2;
+      maxR = Math.max(16, rect.width * 0.34);
+      activeId = e.pointerId;
+      try {
+        pad.setPointerCapture(e.pointerId);
+      } catch {
+        // Synthetic or non-capturable pointer
+      }
+      pad.classList.add('is-active');
+      move(e);
+    });
+    pad.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== activeId) return;
+      move(e);
+    });
+    pad.addEventListener('pointerup', (e) => {
+      if (e.pointerId !== activeId) return;
+      reset();
+    });
+    pad.addEventListener('pointercancel', (e) => {
+      if (e.pointerId !== activeId) return;
+      reset();
+    });
   }
 
   /* ─────────────────────────────── elevation profile ───────────────────── */

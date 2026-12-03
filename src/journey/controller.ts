@@ -87,6 +87,8 @@ export class JourneyController {
   private inView = true;
   private listMode = false;
   private paused = false;
+  private joyX = 0;
+  private joyY = 0;
   private raf = 0;
   private lastT = 0;
   private clock = 0;
@@ -128,6 +130,11 @@ export class JourneyController {
     this.hud = new Hud(this.hudRoot, {
       onFilter: (f) => this.setFilter(f),
       onScrubS: (s, immediate) => this.scrubToS(s, immediate),
+      onStep: (delta) => this.stepStop(delta),
+      onJoystick: (nx, ny) => {
+        this.joyX = nx;
+        this.joyY = ny;
+      },
       onCompass: () => this.hud?.setNorthUp(scene.rig.toggleNorthUp()),
       onExplore: () => (scene.rig.mode === 'free' ? this.exitFree() : this.enterFree()),
       onBack: () => this.exitFree(),
@@ -311,6 +318,30 @@ export class JourneyController {
     const t = this.route.lut.tOfS(s);
     if (immediate) this.progress = t;
     this.scrollToProgress(t, { immediate, duration: 1.2 });
+  }
+
+  /** Jump smoothly to the previous (-1) or next (+1) stop along the active route. */
+  private stepStop(delta: -1 | 1): void {
+    if (!this.scene || this.listMode) return;
+    if (this.scene.rig.mode === 'free') this.exitFree();
+    const stops = this.route.stops;
+    if (!stops.length) return;
+    const currentS = this.route.lut.sOfT(this.progress);
+    let targetT: number;
+    if (delta > 0) {
+      const next = stops.find((r) => r.s > currentS + 2.5);
+      targetT = next ? next.t : stops[stops.length - 1].t;
+    } else {
+      let prev = null;
+      for (let i = stops.length - 1; i >= 0; i--) {
+        if (stops[i].s < currentS - 2.5) {
+          prev = stops[i];
+          break;
+        }
+      }
+      targetT = prev ? prev.t : 0;
+    }
+    this.scrollToProgress(targetT, { duration: 1.05 });
   }
 
   /* ─────────────────────────────── free exploration ────────────────────── */
@@ -517,6 +548,26 @@ export class JourneyController {
     const dt = Math.min(0.06, (now - this.lastT) / 1000);
     this.lastT = now;
     this.clock += dt;
+
+    // Virtual joystick / hold-arrow drive.
+    if (Math.hypot(this.joyX, this.joyY) > 0.04) {
+      if (scene.rig.mode === 'free') {
+        scene.rig.panByAxis(this.joyX, this.joyY, dt);
+      } else {
+        const drive = Math.max(-1, Math.min(1, -this.joyY * 0.92 + this.joyX * 0.62));
+        if (Math.abs(drive) > 0.04) {
+          const range = Math.max(1, this.trackH - this.stageH);
+          const top = this.trackTop();
+          const speed = Math.max(260, range * 0.065);
+          const nextY = Math.max(top, Math.min(top + range, window.scrollY + drive * speed * dt));
+          if (this.o.lenis) {
+            this.o.lenis.scrollTo(nextY, { immediate: true, force: true });
+          } else {
+            window.scrollTo({ top: nextY, behavior: 'auto' });
+          }
+        }
+      }
+    }
 
     // Scroll -> progress.
     const range = Math.max(1, this.trackH - this.stageH);
