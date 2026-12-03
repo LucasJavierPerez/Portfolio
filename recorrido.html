@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Recorrido 3D · Portfolio de Lucas Javier Pérez</title>
+    <meta
+      name="description"
+      content="Recorrido topográfico 3D interactivo por los 15 proyectos de Lucas Javier Pérez: docencia ITEC, IA y datos, territorio y apps."
+    />
+    <meta name="theme-color" content="#F4EFE2" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F4EFE2'/%3E%3Cpath d='M4 24c5-9 8-9 11-3s7 3 13-10' fill='none' stroke='%231B1E1D' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='11' r='3' fill='%23C54B2C' stroke='%231B1E1D' stroke-width='1.6'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="journey-page">
+    <main>
+      <section class="journey journey--standalone" id="recorrido" aria-label="Recorrido 3D por los proyectos">
+        <div class="journey__track">
+          <div class="journey__stage">
+            <div class="journey__canvas"></div>
+            <div class="journey__pins"></div>
+            <div class="journey__hint" aria-hidden="true"><span>Desplazá para recorrer el mapa</span><i></i></div>
+            <div class="hud"></div>
+          </div>
+        </div>
+        <div class="journey__note" role="note">
+          <p class="journey__note-text">Tu navegador no pudo iniciar el mapa 3D.</p>
+          <a class="btn btn--primary" href="./index.html#atlas">Ver todas las páginas en grilla</a>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript">
+        El recorrido 3D requiere JavaScript. Podés ver el portfolio completo en
+        <a href="./index.html">la página principal</a>.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/recorrido.ts"></script>
+  </body>
+</html>

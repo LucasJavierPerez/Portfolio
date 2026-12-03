@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lucas Javier Pérez · Ciencia de Datos, IA, Docencia ITEC y Desarrollo Web</title>
+    <meta
+      name="description"
+      content="Portfolio de Lucas Javier Pérez: 15 páginas en vivo sobre Ciencia de Datos, IA, docencia en ITEC y desarrollo web 3D en Río Cuarto, recorridas en un mapa topográfico 3D."
+    />
+    <meta name="theme-color" content="#F4EFE2" />
+    <meta property="og:title" content="Lucas Javier Pérez · Portfolio topográfico" />
+    <meta
+      property="og:description"
+      content="Recorré 15 proyectos en vivo sobre un mapa 3D con tres ramales: docencia ITEC, IA y datos, territorio y apps."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./previews/llm-agent-3d.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F4EFE2'/%3E%3Cpath d='M4 24c5-9 8-9 11-3s7 3 13-10' fill='none' stroke='%231B1E1D' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='11' r='3' fill='%23C54B2C' stroke='%231B1E1D' stroke-width='1.6'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#atlas">Saltar a la grilla de proyectos</a>
+
+    <header class="topbar">
+      <a class="topbar__brand" href="#inicio" aria-label="Lucas Javier Pérez, inicio">
+        <span class="topbar__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M4 24c5-9 8-9 11-3s7 3 13-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /><circle cx="24" cy="11" r="3" fill="#C54B2C" stroke="currentColor" stroke-width="1.6" /></svg>
+        </span>
+        <span class="topbar__name">Lucas Javier Pérez</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Secciones">
+        <a href="./recorrido.html">Recorrido 3D</a>
+        <a href="#atlas" data-scroll="atlas">Atlas</a>
+        <a href="#contacto" data-scroll="contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <svg class="hero__contours" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <ellipse cx="360" cy="300" rx="250" ry="190" transform="rotate(-18 360 300)" opacity=".22" />
+            <ellipse cx="360" cy="300" rx="215" ry="160" transform="rotate(-14 360 300)" opacity=".28" />
+            <ellipse cx="350" cy="296" rx="180" ry="132" transform="rotate(-9 350 296)" opacity=".34" />
+            <ellipse cx="345" cy="290" rx="146" ry="104" transform="rotate(-4 345 290)" opacity=".42" />
+            <ellipse cx="340" cy="286" rx="112" ry="78" transform="rotate(2 340 286)" opacity=".5" />
+            <ellipse cx="338" cy="282" rx="80" ry="54" transform="rotate(8 338 282)" opacity=".6" />
+            <ellipse cx="336" cy="280" rx="50" ry="32" transform="rotate(14 336 280)" opacity=".7" />
+            <ellipse cx="334" cy="278" rx="24" ry="14" transform="rotate(20 334 278)" opacity=".8" />
+          </g>
+        </svg>
+        <div class="hero__inner">
+          <p class="hero__badge"><span class="live-dot" aria-hidden="true"></span>15 páginas en vivo · 3 ramales</p>
+          <h1 class="hero__title" id="hero-title">Lucas Javier <em>Pérez</em></h1>
+          <p class="hero__role">Ciencia de Datos, IA, Docencia ITEC &amp; Desarrollo Web · Río Cuarto</p>
+          <p class="hero__lede">
+            Quince páginas, tres ramales y un mapa para recorrerlas: material de cátedra y experiencias 3D en el ITEC,
+            proyectos de IA y datos, y desarrollo web con foco en el territorio.
+          </p>
+          <div class="hero__cta">
+            <div class="journey-btn">
+              <a class="btn btn--primary btn--lg btn--journey" href="./recorrido.html">
+                <img
+                  class="btn__thumb"
+                  src="./previews/recorrido-3d.jpg"
+                  alt=""
+                  width="960"
+                  height="600"
+                  decoding="async"
+                />
+                <span>Abrir recorrido 3D →</span>
+              </a>
+              <div class="journey-btn__popover" aria-hidden="true">
+                <img src="./previews/recorrido-3d.jpg" alt="" width="960" height="600" decoding="async" />
+                <div class="journey-btn__cap">
+                  <strong>Mapa topográfico 3D</strong>
+                  <span>15 paradas · 3 ramales · río y fauna</span>
+                </div>
+              </div>
+            </div>
+            <a class="btn btn--lg" href="#atlas" data-scroll="atlas">Explorar las 15 páginas ↓</a>
+          </div>
+          <div class="hero__featured" id="hero-featured" aria-label="Proyectos destacados"></div>
+          <div class="hero__strip" id="hero-strip" aria-label="Vista rápida de otros proyectos"></div>
+        </div>
+      </section>
+
+      <section class="journey-cta" aria-labelledby="journey-cta-title">
+        <div class="journey-cta__inner">
+          <div class="journey-cta__copy">
+            <p class="eyebrow">Experiencia interactiva aparte</p>
+            <h2 class="journey-cta__title" id="journey-cta-title">
+              Recorré el mapa <em>topográfico 3D</em> a tu ritmo
+            </h2>
+            <p class="journey-cta__lede">
+              Un mapa interactivo dedicado a pantalla completa con curvas de nivel, el río con peces, campos, pájaros y
+              tres ramales temáticos para explorar sin interferir con el scroll del portfolio.
+            </p>
+            <div class="journey-cta__branches" aria-label="Entrar directo a un ramal">
+              <a class="journey-cta__branch" href="./recorrido.html#branch=docencia" style="--c: #2b6e52">
+                <span class="pill__dot"></span>Cátedras ITEC (7)
+              </a>
+              <a class="journey-cta__branch" href="./recorrido.html#branch=ia-datos" style="--c: #236485">
+                <span class="pill__dot"></span>IA, Datos &amp; QA (4)
+              </a>
+              <a class="journey-cta__branch" href="./recorrido.html#branch=territorio" style="--c: #c54b2c">
+                <span class="pill__dot"></span>Territorio &amp; Apps (4)
+              </a>
+            </div>
+            <span class="journey-cta__meta">15 paradas · modo libre · brújula · minimapa</span>
+          </div>
+          <a class="journey-cta__preview" href="./recorrido.html" aria-label="Entrar al recorrido 3D">
+            <span class="journey-cta__frame">
+              <img
+                src="./previews/recorrido-3d.jpg"
+                alt="Previsualización del mapa topográfico 3D con rutas, curvas de nivel y fauna"
+                width="960"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="journey-cta__pill">Entrar al recorrido 3D →</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+        <div class="atlas__inner">
+          <header class="atlas__head">
+            <p class="eyebrow">Atlas de proyectos</p>
+            <h2 class="atlas__title" id="atlas-title">Todas las páginas, <em>de un vistazo</em></h2>
+            <p class="atlas__lede">
+              Cada tarjeta muestra una captura real del sitio. Probalo en vivo sin salir de esta página o abrilo en una
+              pestaña nueva.
+            </p>
+          </header>
+          <div id="atlas-mount"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacto">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__name">Lucas Javier Pérez</p>
+          <p class="footer__role">Ciencia de Datos, IA, Docencia ITEC &amp; Desarrollo Web · Río Cuarto, Córdoba</p>
+        </div>
+        <ul class="footer__links">
+          <li><a href="https://github.com/LucasJavierPerez" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/lucas-javier-perez-0997755a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li><a href="mailto:l.perez@itecriocuarto.org.ar">l.perez@itecriocuarto.org.ar</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript">Este portfolio usa JavaScript para el mapa 3D y las previews. Los proyectos están disponibles en GitHub: https://github.com/LucasJavierPerez</p>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
