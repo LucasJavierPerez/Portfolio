@@ -341,31 +341,6 @@ const PAINT: Record<string, Painter> = {
     p.outline();
   },
 
-  // ── Curriculum grid (9 materias) ──────────────────────────────────────
-  'tec-2anio-itec': (p) => {
-    const colors = [GREEN_M, BLUE_M, TERRA_L, GOLD, GREEN_M, BLUE_M, BLUE_M, TERRA_L, GOLD];
-    p.rect(2, 2, 28, 28, CREAM);
-    for (let r = 0; r < 3; r++)
-      for (let c = 0; c < 3; c++) {
-        const x = 3 + c * 9;
-        const y = 3 + r * 9;
-        p.rect(x, y, 7, 7, INK);
-        p.rect(x + 1, y + 1, 5, 5, colors[r * 3 + c]);
-        p.rect(x + 1, y + 1, 5, 1, WHITE);
-        p.rect(x + 2, y + 3, 3, 1, INK);
-        p.rect(x + 2, y + 5, 2, 1, INK);
-      }
-    const link = (x: number, y: number, w: number, h: number): void => p.rect(x, y, w, h, TERRA);
-    link(10, 6, 2, 1);
-    link(19, 6, 2, 1);
-    link(15, 10, 1, 2);
-    link(10, 15, 2, 1);
-    link(24, 19, 1, 2);
-    link(19, 24, 2, 1);
-    link(6, 19, 1, 2);
-    p.outline();
-  },
-
   // ── Matrix with identity digits ───────────────────────────────────────
   'algebra-itec': (p) => {
     p.rect(2, 3, 28, 26, PAPER);
@@ -438,32 +413,6 @@ const PAINT: Record<string, Painter> = {
     p.rect(21, 25, 1, 2, INK);
   },
 
-  // ── River basin ───────────────────────────────────────────────────────
-  'cuenca-datos': (p) => {
-    p.rect(2, 3, 28, 26, '#9CCB85');
-    p.ell(7, 8, 6, 4, '#7DB06A');
-    p.ell(25, 24, 6, 3, '#7DB06A');
-    p.ring(9, 8, 7, 5, '#B9DDA5', { only: '#9CCB85' });
-    p.outline();
-    const water = BLUE_M;
-    p.path([[5, 5], [8, 8], [11, 10], [14, 14], [16, 17]], water);
-    p.path([[6, 5], [9, 8], [12, 10], [15, 14], [17, 17]], water);
-    p.path([[27, 5], [24, 8], [21, 11], [19, 14], [17, 17]], water);
-    p.path([[26, 5], [23, 8], [20, 11], [18, 14], [16, 17]], water);
-    p.path([[16, 17], [16, 21], [15, 24]], water);
-    p.path([[17, 17], [17, 21], [16, 24]], water);
-    p.path([[18, 17], [18, 21], [17, 24]], water);
-    p.ell(16, 26, 9, 3, water);
-    p.ell(16, 25.5, 6, 1.6, BLUE_L);
-    p.rect(12, 26, 3, 1, BLUE);
-    p.rect(18, 27, 4, 1, BLUE);
-    for (const [x, y] of [[8, 11], [22, 12], [13, 20], [21, 20]] as [number, number][]) {
-      p.disc(x + 0.5, y + 0.5, 1.6, GOLD);
-      p.set(x, y, WHITE);
-    }
-    p.outline();
-  },
-
   // ── ETL funnel: two dirty sources → clean table ───────────────────────
   'etl-colesterol': (p) => {
     p.poly([[3, 9], [29, 9], [19, 19], [19, 23], [13, 23], [13, 19]], '#8AA0B3');
@@ -485,26 +434,6 @@ const PAINT: Record<string, Painter> = {
     p.rect(14, 26, 1, 4, INK);
     p.rect(19, 26, 1, 4, INK);
     p.rect(8, 26, 16, 1, INK);
-  },
-
-  // ── QA radar + check badge ────────────────────────────────────────────
-  'metricas-testing': (p) => {
-    p.disc(14.5, 14.5, 12, '#16382D');
-    p.ring(14.5, 14.5, 9, 9, '#2B6E52');
-    p.ring(14.5, 14.5, 5.5, 5.5, '#2B6E52');
-    p.rect(14, 3, 1, 23, '#2B6E52');
-    p.rect(3, 14, 23, 1, '#2B6E52');
-    p.poly([[14.5, 14.5], [14.5, 3], [23.5, 7]], '#3FA06E');
-    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if ((x + y) % 2 === 1 && p.get(x, y) === '#3FA06E') p.set(x, y, '#2F8458');
-    p.line(14, 14, 14, 3, '#9BF0BD');
-    p.disc(20.5, 9.5, 1.3, GOLD);
-    p.disc(9.5, 19.5, 1.3, TERRA_L);
-    p.disc(21.5, 21.5, 7.4, INK);
-    p.disc(21.5, 21.5, 6.2, '#2B8A57');
-    p.disc(20, 19.5, 2.4, '#4FBF7F');
-    p.path([[18, 22], [20, 24], [25, 18]], WHITE);
-    p.path([[18, 23], [20, 25], [25, 19]], WHITE);
-    p.outline();
   },
 
   // ── City map + coin ───────────────────────────────────────────────────
@@ -698,15 +627,12 @@ export const SHORT_LABELS: Record<string, string> = {
   'llm-agent-3d': 'Arquitectura IA 3D',
   'eventos-aventura': 'Chacay 33K 3D',
   'linea-tiempo-ia': 'Cómo avanzó la IA',
-  'tec-2anio-itec': 'Segundo Año',
   'algebra-itec': 'Álgebra ITEC',
   'cs-datos-2anio': 'CS de Datos',
   'estadistica-2anio': 'Estadística',
-  'cuenca-datos': 'CuencaDatos',
   'pag-itec': 'ITEC 3D',
   'itec-bulles': 'Ingreso 2027',
   'etl-colesterol': 'ETL Colesterol',
-  'metricas-testing': 'Testing QA',
   'municipalidad-riv': 'Presupuesto RIV',
   'oficios-barrio': 'Oficios Barrio',
   'detector-tono': 'Detector Tono',

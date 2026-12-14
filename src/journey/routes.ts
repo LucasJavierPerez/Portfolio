@@ -380,10 +380,13 @@ export function buildRoute(filter: RouteFilter): RouteModel {
 
   const connectors: Polyline[] = [];
   if (filter === 'all') {
-    const lastDoc = stops.find((r) => r.stop.id === 'cuenca-datos');
-    const firstIa = stops.find((r) => r.stop.id === 'linea-tiempo-ia');
-    const lastIa = stops.find((r) => r.stop.id === 'metricas-testing');
-    const firstTerr = stops.find((r) => r.stop.id === 'municipalidad-riv');
+    const docStops = stops.filter((r) => r.stop.branch === 'docencia');
+    const iaStops = stops.filter((r) => r.stop.branch === 'ia-datos');
+    const terrStops = stops.filter((r) => r.stop.branch === 'territorio');
+    const lastDoc = docStops[docStops.length - 1];
+    const firstIa = iaStops[0];
+    const lastIa = iaStops[iaStops.length - 1];
+    const firstTerr = terrStops[0];
     if (lastDoc && firstIa) connectors.push(slice(poly, lastDoc.s, firstIa.s));
     if (lastIa && firstTerr) connectors.push(slice(poly, lastIa.s, firstTerr.s));
   }

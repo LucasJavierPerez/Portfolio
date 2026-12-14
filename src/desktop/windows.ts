@@ -83,7 +83,7 @@ export function welcomeHtml(mobile: boolean): string {
     ? `<li>${getIcon('star')}<span>Tocá un ícono para abrir su ventana. Los <b>3 destacados ★</b> van primero.</span></li>
        <li>${getIcon('map')}<span>El <b>recorrido 3D</b> del mapa topográfico va aparte.</span></li>
        <li>${getIcon('welcome')}<span>El reloj de arriba cambia el cielo: día, tarde o noche.</span></li>`
-    : `<li>${getIcon('library')}<span>Los <b>15 proyectos</b> están a la izquierda: un clic abre su ventana.</span></li>
+    : `<li>${getIcon('library')}<span>Los <b>${PROJECTS.length} proyectos</b> están a la izquierda: un clic abre su ventana.</span></li>
        <li>${getIcon('star')}<span>Los <b>3 destacados ★</b> ya están abiertos a la derecha.</span></li>
        <li>${getIcon('map')}<span>El <b>recorrido 3D</b> del mapa topográfico va aparte.</span></li>
        <li>${getIcon('welcome')}<span>Arrastrá las ventanas y tocá el reloj para cambiar el cielo.</span></li>`;
@@ -150,7 +150,7 @@ function journeySpec(): WinSpec {
         <a class="jw__shot" href="${JOURNEY_URL}" aria-label="Abrir el recorrido 3D">
           <img src="./previews/recorrido-3d.jpg" alt="Mapa topográfico 3D con curvas de nivel, río y fauna" width="960" height="600" decoding="async" />
         </a>
-        <p class="jw__pitch">Un mapa topográfico 3D a pantalla completa: <b>curvas de nivel</b>, un <b>río con pescaditos</b>, <b>animales en el campo</b>, pájaros y <b>3 ramales</b> que llevan a los 15 proyectos.</p>
+        <p class="jw__pitch">Un mapa topográfico 3D a pantalla completa: <b>curvas de nivel</b>, un <b>río con pescaditos</b>, <b>animales en el campo</b>, pájaros y <b>3 ramales</b> que llevan a los ${PROJECTS.length} proyectos.</p>
         <div class="jw__branches" role="group" aria-label="Entrar directo a un ramal">
           ${BRANCH_ORDER.map(
             (b) =>

@@ -15,11 +15,6 @@ const CDP_PORT = Number(process.env.CDP_PORT || 9222);
 
 const PAGES = [
   {
-    id: 'tec-2anio-itec',
-    url: 'https://lucasjavierperez.github.io/Ciencia-de-Datos-e-Inteligencia-Artificial-ITEC/',
-    delayMs: 2500,
-  },
-  {
     id: 'algebra-itec',
     url: 'https://lucasjavierperez.github.io/AlgebraITEC/',
     delayMs: 2500,
@@ -32,11 +27,6 @@ const PAGES = [
   {
     id: 'estadistica-2anio',
     url: 'https://lucasjavierperez.github.io/Estadistica2anio/',
-    delayMs: 2500,
-  },
-  {
-    id: 'cuenca-datos',
-    url: 'https://lucasjavierperez.github.io/CuencaDatos/',
     delayMs: 2500,
   },
   {
@@ -67,11 +57,6 @@ const PAGES = [
   {
     id: 'etl-colesterol',
     url: 'https://lucasjavierperez.github.io/etl-trabajo-final/',
-    delayMs: 2500,
-  },
-  {
-    id: 'metricas-testing',
-    url: 'https://lucasjavierperez.github.io/EntregaValidacion/',
     delayMs: 2500,
   },
   {

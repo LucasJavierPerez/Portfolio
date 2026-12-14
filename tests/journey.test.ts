@@ -22,17 +22,17 @@ import {
 } from '../src/journey/routes';
 
 describe('projects data', () => {
-  it('has 15 projects with unique ids', () => {
-    expect(PROJECTS).toHaveLength(15);
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(15);
-    expect(PROJECTS.map((p) => p.index)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+  it('has 12 projects with unique ids', () => {
+    expect(PROJECTS).toHaveLength(12);
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(12);
+    expect(PROJECTS.map((p) => p.index)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
   });
 
-  it('splits 7 / 4 / 4 across the three branches', () => {
-    expect(projectsOfBranch('docencia')).toHaveLength(7);
-    expect(projectsOfBranch('ia-datos')).toHaveLength(4);
+  it('splits 5 / 3 / 4 across the three branches', () => {
+    expect(projectsOfBranch('docencia')).toHaveLength(5);
+    expect(projectsOfBranch('ia-datos')).toHaveLength(3);
     expect(projectsOfBranch('territorio')).toHaveLength(4);
-    expect(countFor('all')).toBe(15);
+    expect(countFor('all')).toBe(12);
   });
 
   it('highlights the 3 featured projects in order', () => {
@@ -169,8 +169,8 @@ describe('routes', () => {
     const all = buildRoute('all');
     const order: BranchId[] = all.stops.map((r) => r.stop.branch);
     expect(order).toEqual([
-      ...Array(7).fill('docencia'),
-      ...Array(4).fill('ia-datos'),
+      ...Array(5).fill('docencia'),
+      ...Array(3).fill('ia-datos'),
       ...Array(4).fill('territorio'),
     ]);
     expect(all.connectors).toHaveLength(2);
