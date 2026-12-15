@@ -413,6 +413,50 @@ const PAINT: Record<string, Painter> = {
     p.rect(21, 25, 1, 2, INK);
   },
 
+  // ── Holographic 3D cybersecurity globe ────────────────────────────────
+  'mapa-ciberseguridad': (p) => {
+    const CYAN = '#45D4C8';
+    const CYAN_D = '#1A5661';
+    const DEEP = '#0D222E';
+    // Tilted orbital ring (back half)
+    p.ring(16, 16, 14.5, 6.2, CYAN_D, { t: 1.2, rot: -0.42 });
+    // Dark holographic globe + cyan Fresnel rim
+    p.disc(16, 16, 10.6, CYAN);
+    p.disc(16, 16, 9.4, DEEP);
+    // Subtle lat/lon grid inside globe
+    p.ring(16, 16, 5.2, 9.4, CYAN_D, { t: 1.1, only: DEEP });
+    p.rect(7, 15, 18, 1, CYAN_D);
+    p.rect(15, 7, 1, 18, CYAN_D);
+    // Dotted continents (Americas + Europe/Africa edge)
+    p.ell(12, 11.5, 3.2, 2.2, '#2B8E82');
+    p.ell(14.5, 19.5, 2.4, 3.8, '#2B8E82');
+    p.ell(22.5, 12.5, 2.2, 2.6, '#2B8E82');
+    // Front orbital arc
+    p.ring(16, 16, 14.5, 6.2, CYAN, { t: 1.1, rot: -0.42, keep: (_x, y) => y >= 16 });
+    // Glowing red + gold incident spikes & cascade arc
+    p.path(
+      [
+        [11, 11],
+        [15, 8],
+        [21, 10],
+      ],
+      GOLD,
+    );
+    for (const [x, y, c] of [
+      [11, 11, TERRA_L],
+      [10, 10, WHITE],
+      [13, 12, GOLD],
+      [21, 10, TERRA_L],
+      [22, 9, GOLD],
+      [15, 21, TERRA_L],
+      [16, 22, GOLD],
+      [14, 22, WHITE],
+    ] as [number, number, string][]) {
+      p.set(x, y, c);
+    }
+    p.outline();
+  },
+
   // ── ETL funnel: two dirty sources → clean table ───────────────────────
   'etl-colesterol': (p) => {
     p.poly([[3, 9], [29, 9], [19, 19], [19, 23], [13, 23], [13, 19]], '#8AA0B3');
@@ -632,6 +676,7 @@ export const SHORT_LABELS: Record<string, string> = {
   'estadistica-2anio': 'Estadística',
   'pag-itec': 'ITEC 3D',
   'itec-bulles': 'Ingreso 2027',
+  'mapa-ciberseguridad': 'Cyber 3D',
   'etl-colesterol': 'ETL Colesterol',
   'municipalidad-riv': 'Presupuesto RIV',
   'oficios-barrio': 'Oficios Barrio',

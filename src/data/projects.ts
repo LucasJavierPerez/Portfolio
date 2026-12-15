@@ -180,11 +180,25 @@ const RAW: StopInput[] = [
     repoName: 'LLmAgentArchitectureVisualizer',
     tags: ['3D', 'Three.js', 'Rapier3D', 'MCP', 'Agentes LLM'],
     x: 22,
-    z: -2,
+    z: 4,
+  },
+  {
+    id: 'mapa-ciberseguridad',
+    index: 8,
+    branch: 'ia-datos',
+    title: 'MapaCyberseguridad · Incidentes 2026',
+    kicker: 'Globo 3D · Ciberseguridad',
+    summary:
+      'Globo 3D interactivo en Three.js con 1.547 incidentes globales de ciberseguridad de 2026 en 83 países, estética SOC holográfica, filtros por criticidad y Tríada CIA, y cascadas en arcos animados.',
+    livePath: 'MapaCyberseguridad/',
+    repoName: 'MapaCyberseguridad',
+    tags: ['3D', 'Three.js', 'React', 'TypeScript', 'Ciberseguridad'],
+    x: 28,
+    z: -20,
   },
   {
     id: 'etl-colesterol',
-    index: 8,
+    index: 9,
     branch: 'ia-datos',
     title: 'ETL Colesterol y Triglicéridos',
     kicker: 'Procesos ETL · UNRC',
@@ -193,14 +207,14 @@ const RAW: StopInput[] = [
     livePath: 'etl-trabajo-final/',
     repoName: 'etl-trabajo-final',
     tags: ['Pentaho PDI', 'ETL', 'MySQL', 'UNRC'],
-    x: 20,
-    z: -32,
+    x: 14,
+    z: -42,
   },
 
   // ── Ramal 3 · Territorio, Web & Apps ─────────────────────────────────
   {
     id: 'municipalidad-riv',
-    index: 9,
+    index: 10,
     branch: 'territorio',
     title: 'Río Cuarto · Presupuesto y Territorio',
     kicker: 'Datos abiertos y mapas',
@@ -214,7 +228,7 @@ const RAW: StopInput[] = [
   },
   {
     id: 'oficios-barrio',
-    index: 10,
+    index: 11,
     branch: 'territorio',
     title: 'Oficios del Barrio · EFI 2026',
     kicker: 'Investigación UX/UI',
@@ -228,7 +242,7 @@ const RAW: StopInput[] = [
   },
   {
     id: 'eventos-aventura',
-    index: 11,
+    index: 12,
     branch: 'territorio',
     featured: true,
     title: 'Eventos Aventura · Chacay 33K en 3D',
@@ -242,7 +256,7 @@ const RAW: StopInput[] = [
   },
   {
     id: 'detector-tono',
-    index: 12,
+    index: 13,
     branch: 'territorio',
     title: 'Detector de Tono',
     kicker: 'Demo con NLP',

@@ -22,17 +22,17 @@ import {
 } from '../src/journey/routes';
 
 describe('projects data', () => {
-  it('has 12 projects with unique ids', () => {
-    expect(PROJECTS).toHaveLength(12);
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(12);
-    expect(PROJECTS.map((p) => p.index)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+  it('has 13 projects with unique ids', () => {
+    expect(PROJECTS).toHaveLength(13);
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(13);
+    expect(PROJECTS.map((p) => p.index)).toEqual(Array.from({ length: 13 }, (_, i) => i + 1));
   });
 
-  it('splits 5 / 3 / 4 across the three branches', () => {
+  it('splits 5 / 4 / 4 across the three branches', () => {
     expect(projectsOfBranch('docencia')).toHaveLength(5);
-    expect(projectsOfBranch('ia-datos')).toHaveLength(3);
+    expect(projectsOfBranch('ia-datos')).toHaveLength(4);
     expect(projectsOfBranch('territorio')).toHaveLength(4);
-    expect(countFor('all')).toBe(12);
+    expect(countFor('all')).toBe(13);
   });
 
   it('highlights the 3 featured projects in order', () => {
@@ -170,7 +170,7 @@ describe('routes', () => {
     const order: BranchId[] = all.stops.map((r) => r.stop.branch);
     expect(order).toEqual([
       ...Array(5).fill('docencia'),
-      ...Array(3).fill('ia-datos'),
+      ...Array(4).fill('ia-datos'),
       ...Array(4).fill('territorio'),
     ]);
     expect(all.connectors).toHaveLength(2);

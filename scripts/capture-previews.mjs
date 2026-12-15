@@ -55,6 +55,11 @@ const PAGES = [
     delayMs: 5000,
   },
   {
+    id: 'mapa-ciberseguridad',
+    url: 'https://lucasjavierperez.github.io/MapaCyberseguridad/',
+    delayMs: 5500,
+  },
+  {
     id: 'etl-colesterol',
     url: 'https://lucasjavierperez.github.io/etl-trabajo-final/',
     delayMs: 2500,

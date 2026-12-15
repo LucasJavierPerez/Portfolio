@@ -15,8 +15,8 @@ import {
 import { LiveGate } from '../src/desktop/windows';
 
 describe('pixel-art icons', () => {
-  it('has a custom icon for recorrido-3d and all 12 projects', () => {
-    expect(PROJECTS).toHaveLength(12);
+  it('has a custom icon for recorrido-3d and all 13 projects', () => {
+    expect(PROJECTS).toHaveLength(13);
     for (const id of ['recorrido-3d', ...PROJECTS.map((p) => p.id)]) {
       expect(ICONS[id], `icon for ${id}`).toBeTypeOf('string');
       expect(ICONS[id].length).toBeGreaterThan(400);
@@ -47,10 +47,10 @@ describe('pixel-art icons', () => {
 });
 
 describe('desktop items', () => {
-  it('lists Recorrido 3D plus all 12 projects exactly once', () => {
-    expect(DESKTOP_ITEMS).toHaveLength(13);
+  it('lists Recorrido 3D plus all 13 projects exactly once', () => {
+    expect(DESKTOP_ITEMS).toHaveLength(14);
     const ids = DESKTOP_ITEMS.map((i) => i.id);
-    expect(new Set(ids).size).toBe(13);
+    expect(new Set(ids).size).toBe(14);
     for (const p of PROJECTS) expect(ids).toContain(p.id);
     expect(ids).toContain('recorrido-3d');
   });
@@ -66,9 +66,9 @@ describe('desktop items', () => {
     expect(flagged.sort()).toEqual(FEATURED_PROJECTS.map((p) => p.id).sort());
   });
 
-  it('groups the remaining 9 projects by branch in journey order', () => {
+  it('groups the remaining 10 projects by branch in journey order', () => {
     const rest = DESKTOP_ITEMS.slice(4);
-    expect(rest).toHaveLength(9);
+    expect(rest).toHaveLength(10);
     const branchIdx = rest.map((i) => BRANCH_ORDER.indexOf(i.branch!));
     expect([...branchIdx].sort((a, b) => a - b)).toEqual(branchIdx);
   });
